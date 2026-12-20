@@ -20,6 +20,7 @@ router.include_router(api.router)
 
 
 class HSRAdapter(ScriptAdapterPlugin):
+    wants = ("obs.save_replay",)
     script_type_key = "HSR"
     api_router = router
     decl = ScriptTypeDecl(

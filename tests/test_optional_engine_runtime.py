@@ -13,7 +13,6 @@ from hsr_sra.native import SRANativeControlProvider
 
 from app.core import Config
 from app.models.task import TaskItem, TaskScriptItem, TaskUserItem
-from app.task.history_core import TaskHistorySession
 
 from tests.config_support import activate_config
 
@@ -172,7 +171,6 @@ async def test_local_task_with_a_disabled_engine(
     monkeypatch.setattr(account_switch.process, "kill_process", kill)
 
     expander = hsr_manager.HSRExpander(script, config)
-    expander.history = TaskHistorySession(task)
     if crosses_week or weekly_done or reached_quota:
         server_tz = timezone(timedelta(hours=4))
         now = datetime(2026, 11, 29, 23, 59, tzinfo=server_tz)

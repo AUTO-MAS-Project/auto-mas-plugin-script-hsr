@@ -36,17 +36,16 @@ if TYPE_CHECKING:
     from hsr_m7a.runtime import M7ARunner
 
     from .expander import HSRExpander
-from auto_mas_core.host.core import Notify, Publisher
+from auto_mas_core import send_plugin_ws_message
 from auto_mas_core.host.core_notify_task_content import (
     build_script_statistics_payload as build_script_statistics_payload,
 )
-from auto_mas_core.host.core_ws import protocol
-from auto_mas_core.host.models_notification import NotifyPayload
-from auto_mas_core.host.models_schema import WSTaskNoticeData
+from auto_mas_core.host.models_notification import LocalNotice, NotifyPayload
 from auto_mas_core.host.models_task import LogRecord, UserItem
 from auto_mas_core.host.task_process_context import has_process_window
 from auto_mas_core.host.task_run_flow import begin_attempt, point
 from auto_mas_core.host.utils import UTC4, ProcessManager, get_logger
+from auto_mas_core.notify import Notify
 
 from hsr_adapter.config import HSRUserConfig
 from hsr_adapter.shared.constants import (
@@ -567,7 +566,7 @@ class HSRAutoProxyTask(AutoProxyWorker):
         success_symbol = "√" if self.cur_user_item.status == "完成" else "X"
 
         try:
-            await Notify.push_statistics_report(
+            delivery = await Notify.push_statistics_report(
                 payload=build_script_statistics_payload(
                     title=f"{datetime.now().strftime('%m-%d')} |{success_symbol}|  {self.cur_user_item.name} 的 HSR 自动代理统计报告",
                     message=statistics,
@@ -576,28 +575,24 @@ class HSRAutoProxyTask(AutoProxyWorker):
                 user_config=self.cur_user_config,
                 task_info=self.task_info,
             )
+            if delivery.attempted == 0:
+                logger.debug("HSR 账号统计没有可投递的目标")
         except Exception as e:
             logger.opt(exception=True).warning(f"推送 HSR 账号统计通知时出现异常: {e}")
-            await Publisher.send(
-                id=self.task_info.task_id,
-                type=protocol.TASK_NOTICE,
-                data=WSTaskNoticeData(
-                    level="error",
-                    message=f"推送 HSR 账号统计通知时出现异常: {e}",
-                ),
+            await send_plugin_ws_message(
+                plugin_id="hsr_adapter", project_name="HSR", kind="error",
+                content=f"推送 HSR 账号统计通知时出现异常: {e}",
             )
 
     async def _send_task_notice(self, level: str, message: str) -> None:
-        """调度台提示；发送失败不影响任务。"""
+        """本机提示；发送失败不影响任务。"""
 
         try:
-            await Publisher.send(
-                id=self.task_info.task_id,
-                type=protocol.TASK_NOTICE,
-                data=WSTaskNoticeData(level=level, message=message),
+            await Notify.send_notice(
+                LocalNotice(title="HSR 云登录", message=message, ticker=level, duration_seconds=5)
             )
         except Exception as e:  # noqa: BLE001
-            logger.warning(f"发送 HSR 调度台提示失败：{e}")
+            logger.warning(f"发送 HSR 本机提示失败：{e}")
 
     def _format_cloud_remaining(self, user_id: str) -> str:
         """结束通知里的云·星穹铁道剩余时长；没读到时返回空串。"""
@@ -660,13 +655,12 @@ class HSRAutoProxyTask(AutoProxyWorker):
                 logger.info(
                     f"开始推送通知, 模式: 云登录提醒, 标题: {user_name} 需要登录云·星穹铁道"
                 )
-                await Notify.dispatch_task_notification(
+                await Notify.send_statistics(
                     NotifyPayload(
                         title=f"{user_name} 需要登录云·星穹铁道",
                         text=message,
                     ),
-                    Notify.statistic_targets(self.cur_user_config),
-                    task_info=self.task_info,
+                    self.cur_user_config,
                 )
             except Exception as e:  # noqa: BLE001
                 logger.opt(exception=True).warning(f"推送云登录提醒失败：{e}")
@@ -2101,12 +2095,6 @@ class HSRAutoProxyTask(AutoProxyWorker):
     async def finish(self):
         """账号任务结束后清理临时配置；异常时停止外部脚本。"""
 
-        self.expander.history.begin_user_history_capture(
-            self.script_info,
-            self.cur_user_item,
-            failed=(self.error is not None or self.cur_user_item.status == "异常")
-            and not self.cancelled,
-        )
         try:
             if self._cloud_stop is not None:
                 await self._cloud_stop
@@ -2136,8 +2124,7 @@ class HSRAutoProxyTask(AutoProxyWorker):
             finally:
                 await self.expander.logs.flush()
                 await save_hsr_user_history(
-                    history=self.expander.history,
-                    script_info=self.script_info,
+                    expander=self.expander,
                     user_item=self.cur_user_item,
                     cancelled=self.cancelled,
                 )
@@ -2149,11 +2136,7 @@ class HSRAutoProxyTask(AutoProxyWorker):
         logger.opt(exception=True).warning(
             f"HSR 账号「{self.cur_user_item.name}」任务出现异常：{e}"
         )
-        await Publisher.send(
-            id=self.task_info.task_id,
-            type=protocol.TASK_NOTICE,
-            data=WSTaskNoticeData(
-                level="error",
-                message=f"HSR 账号「{self.cur_user_item.name}」任务出现异常：{e}",
-            ),
+        await send_plugin_ws_message(
+            plugin_id="hsr_adapter", project_name="HSR", kind="error",
+            content=f"HSR 账号「{self.cur_user_item.name}」任务出现异常：{e}",
         )

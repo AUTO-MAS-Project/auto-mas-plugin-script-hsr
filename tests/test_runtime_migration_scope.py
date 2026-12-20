@@ -15,7 +15,6 @@ from tests.config_support import activate_config
 
 from app.core import Config
 from app.models.task import TaskItem, TaskScriptItem, TaskUserItem
-from app.task.history_core import TaskHistorySession
 
 
 @pytest.mark.asyncio
@@ -151,7 +150,6 @@ async def test_hsr_only_prepares_m7a_for_accounts_that_use_it(
             AsyncMock(return_value=session),
         )
     manager = hsr_manager.HSRExpander(script, config)
-    manager.history = TaskHistorySession(task_info)
     await manager.run()
     assert manager.error is None
     assert tuple(user.status for user in script.user_list) == expected_status
@@ -300,7 +298,6 @@ async def test_sra_before_script_edit_does_not_become_m7a_backup_baseline(
         )
 
     manager = hsr_manager.HSRExpander(script, config)
-    manager.history = TaskHistorySession(task_info)
     await manager.run()
     assert manager.error is None
     assert tuple(user.status for user in script.user_list) == ("完成", "完成")
@@ -372,7 +369,6 @@ async def test_cancel_native_user_restores_profile_and_releases_engine(
 
     monkeypatch.setattr(SRANativeControlProvider, "open_direct_session", open_session)
     expander = hsr_manager.HSRExpander(script, config)
-    expander.history = TaskHistorySession(task)
     operation = asyncio.create_task(expander.run())
     try:
         await asyncio.wait_for(running.wait(), timeout=8)

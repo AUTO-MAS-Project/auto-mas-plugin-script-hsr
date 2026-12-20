@@ -44,9 +44,6 @@ from auto_mas_core.host.models_config_shared import (
     AccountRunStatusFields,
     AccountScriptHookFields,
     SRAProfileName,
-    _tag_notes,
-    _tag_proxy,
-    _tag_remained_days,
     none_as,
 )
 from auto_mas_core.host.utils import constants as _utils_constants
@@ -338,9 +335,21 @@ class HSRUserConfig(UserEntry):
         server_label_map = {"CN-Official": "官服"}
         server_label = server_label_map.get(server, server or "未知")
         tags.append({"text": f"服务器：{server_label}", "color": "blue"})
-        tags.append(_tag_proxy(self))
-        tags.append(_tag_remained_days(self))
         now = datetime.now(tz=_utils_constants.UTC4)
+        count = self.Data.ProxyTimes
+        today = self.Data.LastProxyDate.astimezone(now.tzinfo).date() == now.date()
+        tags.append(
+            {"text": f"日常：已代理{count}次", "color": "green"}
+            if today and count > 0 else {"text": "日常：未代理", "color": "orange"}
+        )
+        days = self.Info.RemainedDay
+        color = next(
+            (color for limit, color in ((-1, "default"), (0, "red"), (3, "orange"),
+                                        (7, "yellow"), (30, "blue")) if days <= limit),
+            "green",
+        )
+        days_text = f"{days}天" if days >= 0 else "无期限"
+        tags.append({"text": f"剩余天数：{days_text}", "color": color})
         iso_year, iso_week, _ = now.isocalendar()
         current_week = f"{iso_year:04d}-W{iso_week:02d}"
         eow_done = (
@@ -370,7 +379,9 @@ class HSRUserConfig(UserEntry):
         else:
             weekly_text, weekly_color = ("周常：未完成", "orange")
         tags.append({"text": weekly_text, "color": weekly_color})
-        tags.append(_tag_notes(self))
+        notes = self.Info.Notes
+        short_notes = notes if len(notes) <= 20 else notes[:20] + "..."
+        tags.append({"text": f"备注：{short_notes}", "color": "default"})
         return json.dumps(tags, ensure_ascii=False)
 
     @classmethod

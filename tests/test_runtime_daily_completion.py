@@ -14,7 +14,6 @@ from tests.support.history import store as store
 from tests.support.scheduler import create_runtime_tree
 
 from app.core import Config
-from app.task.history_core import TaskHistorySession
 
 
 @pytest.mark.asyncio
@@ -59,11 +58,10 @@ async def test_hsr_daily_count_and_account_status_after_retries(
     original_date = user_config.Data.LastProxyDate
     script_id = uuid.uuid4()
     monkeypatch.setattr(Config, "ScriptConfig", {script_id: script_config})
-    root, script, user = await create_runtime_tree(
+    _, script, user = await create_runtime_tree(
         script_id=str(script_id), user_id=str(user_id)
     )
     manager = HSRExpander(script, script_config)
-    manager.history = TaskHistorySession(root)
     monkeypatch.setattr(manager, "prepare_m7a_runtime_config", AsyncMock())
     if game_stop is not None:
         game_path = tmp_path / "StarRail.exe"
@@ -167,7 +165,7 @@ async def test_hsr_daily_count_and_account_status_after_retries(
 
 @pytest_asyncio.fixture
 async def weekly_worker(monkeypatch, store, engine_services, tmp_path):
-    monkeypatch.setattr("app.task.history_core.History", store)
+    monkeypatch.setattr("hsr_adapter.history.History", store)
     mas = tmp_path / "MAS"
     mas.mkdir()
     monkeypatch.chdir(mas)
@@ -192,11 +190,10 @@ async def weekly_worker(monkeypatch, store, engine_services, tmp_path):
     )
     await config.users.commit()
     account = config.users[uid]
-    root, script, user = await create_runtime_tree(
+    _, script, user = await create_runtime_tree(
         script_id=str(config.uid), user_id=str(uid)
     )
     manager = HSRExpander(script, config)
-    manager.history = TaskHistorySession(root)
     manager.run_engines = ("M7A",)
     manager.managed_assignments[str(uid)] = {
         "DivergentUniverse": "M7A",

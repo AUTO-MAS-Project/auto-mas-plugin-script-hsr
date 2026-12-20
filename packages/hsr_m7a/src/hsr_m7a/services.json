@@ -1,0 +1,208 @@
+{
+  "schema": "auto-mas.plugin-services/v1",
+  "provider": {
+    "id": "hsr_m7a",
+    "package": "hsr_m7a",
+    "import": "hsr_m7a",
+    "class": "EnginePlugin",
+    "module": "hsr_m7a.plugin"
+  },
+  "services": [
+    {
+      "service": "hsr.m7a.v1.acquire",
+      "method": "acquire",
+      "protocol": "HsrM7aV1AcquireCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self) -> Any: ..."
+      ],
+      "line": 53,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.config_path",
+      "method": "config_path",
+      "protocol": "HsrM7aV1ConfigPathCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.configure_runner",
+      "method": "configure_runner",
+      "protocol": "HsrM7aV1ConfigureRunnerCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.control",
+      "method": "control",
+      "protocol": "HsrM7aV1ControlCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.describe_fields",
+      "method": "describe_fields",
+      "protocol": "HsrM7aV1DescribeFieldsCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.load_config",
+      "method": "load_config",
+      "protocol": "HsrM7aV1LoadConfigCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.native_provider",
+      "method": "native_provider",
+      "protocol": "HsrM7aV1NativeProviderCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.parse_config",
+      "method": "parse_config",
+      "protocol": "HsrM7aV1ParseConfigCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.platform_patch",
+      "method": "platform_patch",
+      "protocol": "HsrM7aV1PlatformPatchCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.prepare_config",
+      "method": "prepare_config",
+      "protocol": "HsrM7aV1PrepareConfigCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.runner",
+      "method": "runner",
+      "protocol": "HsrM7aV1RunnerCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.stage_options",
+      "method": "stage_options",
+      "protocol": "HsrM7aV1StageOptionsCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.update_spec",
+      "method": "update_spec",
+      "protocol": "HsrM7aV1UpdateSpecCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.version",
+      "method": "version",
+      "protocol": "HsrM7aV1VersionCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.m7a.v1.write_patch",
+      "method": "write_patch",
+      "protocol": "HsrM7aV1WritePatchCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    }
+  ],
+  "warnings": [
+    "hsr.m7a.v1.config_path: 找不到方法 config_path，回退为 Any",
+    "hsr.m7a.v1.configure_runner: 找不到方法 configure_runner，回退为 Any",
+    "hsr.m7a.v1.control: 找不到方法 control，回退为 Any",
+    "hsr.m7a.v1.describe_fields: 找不到方法 describe_fields，回退为 Any",
+    "hsr.m7a.v1.load_config: 找不到方法 load_config，回退为 Any",
+    "hsr.m7a.v1.native_provider: 找不到方法 native_provider，回退为 Any",
+    "hsr.m7a.v1.parse_config: 找不到方法 parse_config，回退为 Any",
+    "hsr.m7a.v1.platform_patch: 找不到方法 platform_patch，回退为 Any",
+    "hsr.m7a.v1.prepare_config: 找不到方法 prepare_config，回退为 Any",
+    "hsr.m7a.v1.runner: 找不到方法 runner，回退为 Any",
+    "hsr.m7a.v1.stage_options: 找不到方法 stage_options，回退为 Any",
+    "hsr.m7a.v1.update_spec: 找不到方法 update_spec，回退为 Any",
+    "hsr.m7a.v1.version: 找不到方法 version，回退为 Any",
+    "hsr.m7a.v1.write_patch: 找不到方法 write_patch，回退为 Any"
+  ]
+}

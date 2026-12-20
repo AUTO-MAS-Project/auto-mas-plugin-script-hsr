@@ -12,7 +12,7 @@ license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [{ name = "AUTO-MAS Team" }]
 keywords = ["auto-mas-plugin", "auto-mas-id:hsr_sra"]
-dependencies = ["auto-mas-core==5.10.0b2.dev5", "auto-mas-hsr-adapter>=0.1,<0.2"]
+dependencies = ["auto-mas-core==5.10.0b2.dev6", "auto-mas-hsr-adapter>=0.1,<0.2"]
 
 [project.urls]
 Repository = "https://github.com/AUTO-MAS-Project/auto-mas-plugin-script-hsr"
@@ -22,4 +22,4 @@ Issues = "https://github.com/AUTO-MAS-Project/auto-mas-plugin-script-hsr/issues"
 where = ["src"]
 
 [tool.setuptools.package-data]
-hsr_sra = ["auto_mas_icon.png", "ui/*", "i18n/*.json"]
+hsr_sra = ["py.typed", "api.pyi", "services.json", "auto_mas_icon.png", "ui/*", "i18n/*.json"]
