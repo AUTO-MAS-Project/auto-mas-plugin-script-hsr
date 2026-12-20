@@ -1,0 +1,116 @@
+{
+  "schema": "auto-mas.plugin-services/v1",
+  "provider": {
+    "id": "hsr_adapter",
+    "package": "hsr_adapter",
+    "import": "hsr_adapter",
+    "class": "HSRAdapter",
+    "module": "hsr_adapter.adapter"
+  },
+  "services": [
+    {
+      "service": "hsr.adapter.v1.capabilities",
+      "method": "capabilities",
+      "protocol": "HsrAdapterV1CapabilitiesCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 22,
+      "doc": ""
+    },
+    {
+      "service": "hsr.adapter.v1.cloud_login",
+      "method": "cloud_login",
+      "protocol": "HsrAdapterV1CloudLoginCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 22,
+      "doc": ""
+    },
+    {
+      "service": "hsr.adapter.v1.contract",
+      "method": "contract_version",
+      "protocol": "HsrAdapterV1ContractCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self) -> Any: ..."
+      ],
+      "line": 56,
+      "doc": ""
+    },
+    {
+      "service": "hsr.adapter.v1.managed_config",
+      "method": "managed_config",
+      "protocol": "HsrAdapterV1ManagedConfigCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 22,
+      "doc": ""
+    },
+    {
+      "service": "hsr.adapter.v1.prepare_legacy",
+      "method": "prepare_legacy",
+      "protocol": "HsrAdapterV1PrepareLegacyCall",
+      "async": true,
+      "overload": false,
+      "signature": [
+        "async def __call__(self, script_path) -> Any: ..."
+      ],
+      "line": 60,
+      "doc": ""
+    },
+    {
+      "service": "hsr.adapter.v1.sra_profiles",
+      "method": "sra_profiles",
+      "protocol": "HsrAdapterV1SraProfilesCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 22,
+      "doc": ""
+    },
+    {
+      "service": "hsr.adapter.v1.stage_options",
+      "method": "stage_options",
+      "protocol": "HsrAdapterV1StageOptionsCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 22,
+      "doc": ""
+    },
+    {
+      "service": "hsr.adapter.v1.update",
+      "method": "update_engine",
+      "protocol": "HsrAdapterV1UpdateCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 22,
+      "doc": ""
+    }
+  ],
+  "warnings": [
+    "hsr.adapter.v1.capabilities: 找不到方法 capabilities，回退为 Any",
+    "hsr.adapter.v1.cloud_login: 找不到方法 cloud_login，回退为 Any",
+    "hsr.adapter.v1.managed_config: 找不到方法 managed_config，回退为 Any",
+    "hsr.adapter.v1.sra_profiles: 找不到方法 sra_profiles，回退为 Any",
+    "hsr.adapter.v1.stage_options: 找不到方法 stage_options，回退为 Any",
+    "hsr.adapter.v1.update: 找不到方法 update_engine，回退为 Any"
+  ]
+}

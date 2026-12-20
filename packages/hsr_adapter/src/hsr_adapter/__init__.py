@@ -1,12 +1,21 @@
-"""在宿主解析 PLUGIN 前允许独立导入引擎和共享契约。"""
+"""仍内置 HSR 的旧宿主只加载升级提示，避免接管其账号。"""
+
+from auto_mas_core import ScriptTypeDecl
 
 PLUGIN_API_VERSION = "6"
 __all__ = ["PLUGIN", "PLUGIN_API_VERSION"]
 
+if not hasattr(ScriptTypeDecl, "new_user_defaults"):
+    from auto_mas_core import ExtensionPlugin, PluginPrecheckError
 
-def __getattr__(name: str):
-    if name == "PLUGIN":
-        from hsr_adapter.entry import plugin_entry
+    class HostUpgradeRequired(ExtensionPlugin):
+        async def pre_enable(self):
+            raise PluginPrecheckError(
+                "请先升级 AUTO-MAS 主程序至支持星铁托管插件的版本，再启用此插件。"
+            )
 
-        return plugin_entry(__name__ + ".adapter", "HSRAdapter")
-    raise AttributeError(name)
+    _PLUGIN = HostUpgradeRequired
+else:
+    from .adapter import HSRAdapter as _PLUGIN
+
+PLUGIN = _PLUGIN

@@ -17,6 +17,7 @@ async def test_account_resource_failure_uses_history_session(monkeypatch):
     expander._update_aborted = lambda: False
     expander.task_info = SimpleNamespace(uid=uuid4())
     expander.script_info = SimpleNamespace(current=SimpleNamespace(log=""), info=SimpleNamespace(name="script"))
+    monkeypatch.setattr("hsr_adapter.history.is_worker", lambda: True)
     expander.history = SimpleNamespace(save_user_history=AsyncMock())
     expander.record_user_state = AsyncMock()
     monkeypatch.setattr(module, "acquire_configured_device", AsyncMock(side_effect=RuntimeError("resource unavailable")))

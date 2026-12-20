@@ -8,7 +8,7 @@ AUTO-MAS 的星穹铁道托管由三个独立发行的插件组成。
 | `auto-mas-hsr-sra` | `packages/hsr_sra` | SRA 引擎 |
 | `auto-mas-hsr-adapter` | `packages/hsr_adapter` | HSR 托管与账号编排 |
 
-在支持 HSR 插件的 AUTO-MAS 版本中，已有托管会根据保存的三月七和 SRA 路径安装对应插件。新建托管时，在插件中心启用 HSR 托管，再在托管设置中选择所用引擎的安装目录。账号、队列和历史沿用原来的 ID。三个包均要求 `auto-mas-core>=5,<6`。
+在支持 HSR 插件的 AUTO-MAS 版本中，已有托管会根据保存的三月七和 SRA 路径安装对应插件。新建托管时，在插件中心启用 HSR 托管，再在托管设置中选择所用引擎的安装目录。账号、队列和历史沿用原来的 ID。三个包均要求 `auto-mas-core==5.10.0b2.dev6`。
 
 ## 开发与验证
 

@@ -30,20 +30,24 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
 
-from auto_mas_core import AutoProxyWorker, UiVisibility, UserExpander
+from auto_mas_core import (
+    AutoProxyWorker,
+    UiVisibility,
+    UserExpander,
+    send_plugin_ws_message,
+)
 from auto_mas_core.devices.task import acquire_configured_device
-from auto_mas_core.host.core import Config, GameManager, Notify, Publisher
+from auto_mas_core.host.core import Config, GameManager
 from auto_mas_core.host.core_script_update import (
     ScriptUpdateRequest,
     auto_recover_script_install,
     run_script_update,
 )
-from auto_mas_core.host.core_ws import protocol
 from auto_mas_core.host.models_notification_report import (
     TaskResultData,
     TaskResultReport,
 )
-from auto_mas_core.host.models_schema import HistoryWrite, WSTaskNoticeData
+from auto_mas_core.host.models_schema import HistoryWrite
 from auto_mas_core.host.models_task import LogRecord, ScriptItem
 from auto_mas_core.host.services_common_update_prefetch import prefetch_paths
 from auto_mas_core.host.task_client import ClientProcess
@@ -51,6 +55,7 @@ from auto_mas_core.host.task_run_flow import begin_attempt, point
 from auto_mas_core.host.utils import TASK_MODE_ZH, get_logger, is_admin
 from auto_mas_core.host.utils import io as _utils_io
 from auto_mas_core.host.utils_common_fluxdown_cli import FluxdownCancelUnconfirmed
+from auto_mas_core.notify import Notify
 from auto_mas_core.services import wait_until_settled
 
 from hsr_adapter.config import HSRConfig, HSRUserConfig
@@ -69,7 +74,7 @@ from .engines import (
     resolve_sra_profile_selection,
     sra_cloud_game_enabled,
 )
-from .history import save_hsr_user_history
+from .history import record_history, save_hsr_user_history
 from .runtime_log import HSRRunLog
 from .shared.paths import get_sra_app_data_dir
 from .shared.settings import HSREngine, HSRUserControlSettings, resolve_run_engines
@@ -1034,17 +1039,18 @@ class HSRExpander(UserExpander[HSRConfig]):
                         )
                 except Exception as error:
                     await self.record_user_state(user, status="异常", reason=str(error))
-                    try:
-                        await self.history.save_user_history([HistoryWrite(
-                                time=datetime.now().astimezone(),
-                                username=user.info.name,
-                                script_name=self.script_info.info.name,
-                                status="error",
-                                message=f"账号游戏资源准备失败，未进入 HSR 执行：{error}",
-                                logs=self.script_info.current.log + str(error),
-                            )], script=self.script_info, user=user, log_warning=logger.warning, collect_attachments=False)
-                    except Exception as failure:
-                        logger.warning(f"资源准备失败历史保存失败：{failure}")
+                    await record_history(
+                        HistoryWrite(
+                            time=datetime.now().astimezone(),
+                            username=user.info.name,
+                            script_name=self.script_info.info.name,
+                            status="error",
+                            message=f"账号游戏资源准备失败，未进入 HSR 执行：{error}",
+                            logs=self.script_info.current.log + str(error),
+                        ),
+                        expander=self,
+                        user=user,
+                    )
                     continue
                 if self.runtime.device is not device:
                     await self._close_game_if_needed()
@@ -1273,11 +1279,13 @@ class HSRExpander(UserExpander[HSRConfig]):
         }
 
         try:
-            await Notify.push_proxy_result(
+            delivery = await Notify.push_proxy_result(
                 title=title,
                 report=TaskResultReport.from_message(result),
                 task_info=self.task_info,
             )
+            if delivery.attempted == 0:
+                logger.debug("HSR 代理结果没有可投递的目标")
         except Exception as e:  # noqa: BLE001
             logger.opt(exception=True).warning(f"推送 HSR 代理结果时出现异常: {e}")
             await self._send_notification_error(f"推送 HSR 代理结果时出现异常: {e}")
@@ -1286,10 +1294,9 @@ class HSRExpander(UserExpander[HSRConfig]):
         """通知失败时尽量提示前端；提示失败不影响任务收尾。"""
 
         try:
-            await Publisher.send(
-                id=self.task_info.task_id,
-                type=protocol.TASK_NOTICE,
-                data=WSTaskNoticeData(level="error", message=message),
+            await send_plugin_ws_message(
+                plugin_id="hsr_adapter", project_name="HSR", kind="error",
+                content=message,
             )
         except Exception as e:  # noqa: BLE001
             logger.warning(f"发送 HSR 通知错误提示失败：{e}")
@@ -1360,10 +1367,9 @@ class HSRExpander(UserExpander[HSRConfig]):
         logger.opt(exception=True).warning(f"HSR 任务出现异常：{e}")
         self._append_log(f"HSR 任务出现异常：{e}")
         await self.logs.flush()
-        await Publisher.send(
-            id=self.task_info.task_id,
-            type=protocol.TASK_NOTICE,
-            data=WSTaskNoticeData(level="error", message=f"HSR 任务出现异常：{e}"),
+        await send_plugin_ws_message(
+            plugin_id="hsr_adapter", project_name="HSR", kind="error",
+            content=f"HSR 任务出现异常：{e}",
         )
 
 
@@ -1527,11 +1533,6 @@ class HSRNativeWorker(AutoProxyWorker):
     async def finish(self):
         user = self.user_info
         try:
-            self.expander.history.begin_user_history_capture(
-                self.script_info,
-                user,
-                failed=user.status == "异常" and not self.cancelled,
-            )
             if self.hooks_started:
                 await run_script_after_task(self.user_config)
         except Exception as error:
@@ -1543,8 +1544,7 @@ class HSRNativeWorker(AutoProxyWorker):
         finally:
             await self.expander.logs.flush()
             await save_hsr_user_history(
-                history=self.expander.history,
-                script_info=self.script_info,
+                expander=self.expander,
                 user_item=user,
                 cancelled=self.cancelled,
             )

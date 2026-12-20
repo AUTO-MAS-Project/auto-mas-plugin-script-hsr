@@ -1,0 +1,234 @@
+{
+  "schema": "auto-mas.plugin-services/v1",
+  "provider": {
+    "id": "hsr_sra",
+    "package": "hsr_sra",
+    "import": "hsr_sra",
+    "class": "EnginePlugin",
+    "module": "hsr_sra.plugin"
+  },
+  "services": [
+    {
+      "service": "hsr.sra.v1.acquire",
+      "method": "acquire",
+      "protocol": "HsrSraV1AcquireCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self) -> Any: ..."
+      ],
+      "line": 65,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.clean_temp",
+      "method": "clean_temp",
+      "protocol": "HsrSraV1CleanTempCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.control",
+      "method": "control",
+      "protocol": "HsrSraV1ControlCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.describe_fields",
+      "method": "describe_fields",
+      "protocol": "HsrSraV1DescribeFieldsCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.load_config",
+      "method": "load_config",
+      "protocol": "HsrSraV1LoadConfigCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.login_config",
+      "method": "login_config",
+      "protocol": "HsrSraV1LoginConfigCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.native_provider",
+      "method": "native_provider",
+      "protocol": "HsrSraV1NativeProviderCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.process_registry",
+      "method": "process_registry",
+      "protocol": "HsrSraV1ProcessRegistryCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.profiles",
+      "method": "profiles",
+      "protocol": "HsrSraV1ProfilesCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.run_step",
+      "method": "run_step",
+      "protocol": "HsrSraV1RunStepCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.select_profile",
+      "method": "select_profile",
+      "protocol": "HsrSraV1SelectProfileCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.silence_native_notifications",
+      "method": "silence_native_notifications",
+      "protocol": "HsrSraV1SilenceNativeNotificationsCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.stage_options",
+      "method": "stage_options",
+      "protocol": "HsrSraV1StageOptionsCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.update_spec",
+      "method": "update_spec",
+      "protocol": "HsrSraV1UpdateSpecCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.uses_cloud_game",
+      "method": "uses_cloud_game",
+      "protocol": "HsrSraV1UsesCloudGameCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.version",
+      "method": "version",
+      "protocol": "HsrSraV1VersionCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    },
+    {
+      "service": "hsr.sra.v1.write_temp",
+      "method": "write_temp",
+      "protocol": "HsrSraV1WriteTempCall",
+      "async": false,
+      "overload": false,
+      "signature": [
+        "def __call__(self, *args: Any, **kwargs: Any) -> Any: ..."
+      ],
+      "line": 6,
+      "doc": ""
+    }
+  ],
+  "warnings": [
+    "hsr.sra.v1.clean_temp: 找不到方法 clean_temp，回退为 Any",
+    "hsr.sra.v1.control: 找不到方法 control，回退为 Any",
+    "hsr.sra.v1.describe_fields: 找不到方法 describe_fields，回退为 Any",
+    "hsr.sra.v1.load_config: 找不到方法 load_config，回退为 Any",
+    "hsr.sra.v1.login_config: 找不到方法 login_config，回退为 Any",
+    "hsr.sra.v1.native_provider: 找不到方法 native_provider，回退为 Any",
+    "hsr.sra.v1.process_registry: 找不到方法 process_registry，回退为 Any",
+    "hsr.sra.v1.profiles: 找不到方法 profiles，回退为 Any",
+    "hsr.sra.v1.run_step: 找不到方法 run_step，回退为 Any",
+    "hsr.sra.v1.select_profile: 找不到方法 select_profile，回退为 Any",
+    "hsr.sra.v1.silence_native_notifications: 找不到方法 silence_native_notifications，回退为 Any",
+    "hsr.sra.v1.stage_options: 找不到方法 stage_options，回退为 Any",
+    "hsr.sra.v1.update_spec: 找不到方法 update_spec，回退为 Any",
+    "hsr.sra.v1.uses_cloud_game: 找不到方法 uses_cloud_game，回退为 Any",
+    "hsr.sra.v1.version: 找不到方法 version，回退为 Any",
+    "hsr.sra.v1.write_temp: 找不到方法 write_temp，回退为 Any"
+  ]
+}

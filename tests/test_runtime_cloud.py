@@ -14,7 +14,6 @@ from hsr_adapter.tools import account_switch, update
 from hsr_m7a.native import M7ANativeControlProvider
 
 from app.models.task import TaskItem, TaskScriptItem, TaskUserItem
-from app.task.history_core import TaskHistorySession
 
 
 @pytest.mark.asyncio
@@ -66,7 +65,6 @@ async def test_cloud_run_with_disabled_sra_and_retained_path(
     await script.users.commit()
     await task.set_current_index(0)
     expander = HSRExpander(script, config)
-    expander.history = TaskHistorySession(task)
     snapshot = expander.temp_path / "ExternalConfig"
     if previous_snapshot != "none":
         # 第一版清单没有平台。它包含 SRA 时必须在交还原件后才能开始云任务。
